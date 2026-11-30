@@ -1,5 +1,4 @@
 .*
 /modules/
-/templates/
 /eslint.config.mjs
 /pnpm-workspace.yaml
