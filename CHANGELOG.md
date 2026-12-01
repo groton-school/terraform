@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.0](https://github.com/groton-school/terraform/compare/v1.1.0...v2.0.0) (2026-12-01)
+
+### ⚠ BREAKING CHANGES
+
+* enable APIs per-module
+
+### Features
+
+* enable APIs per-module ([96a7490](https://github.com/groton-school/terraform/commit/96a7490e88719da2eee65f14f2d1109a9c0c13b2))
+
+### Bug Fixes
+
+* do NOT exclude templates from package ([63ef8da](https://github.com/groton-school/terraform/commit/63ef8da4ca36c3a8fa35d3dca4c4066b0d722855))
+* reorder scripts for easier comprehension ([d0c599a](https://github.com/groton-school/terraform/commit/d0c599aecc3991a03ccfe8394d87a41d80ee2610))
 ## [1.1.0](https://github.com/groton-school/terraform/compare/v1.0.0...v1.1.0) (2026-11-24)
 
 ### Features
