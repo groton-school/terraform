@@ -22,7 +22,7 @@ data "google_project" "project" {
 }
 
 module "apis" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.1"
 
   project_id = var.project_id
   required_apis = [
@@ -33,13 +33,13 @@ module "apis" {
 }
 
 module "artifacts" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.0.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.0.1"
 
   project_id    = data.google_project.project.project_id
   region        = var.region
   source_path   = local.source_path
   services      = { app = "." }
-  required_apis = module.apis.dependency_ids
+  enabled_apis = module.apis.enabled_apis
 }
 
 locals {
@@ -49,11 +49,11 @@ locals {
 }
 
 module "runners" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.0.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.0.1"
 
   project_id    = data.google_project.project.project_id
   services      = [local.service_names.app]
-  required_apis = module.apis.dependency_ids
+  enabled_apis = module.apis.enabled_apis
 }
 
 locals {
@@ -66,7 +66,7 @@ locals {
 }
 
 module "app" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.1"
 
   project_id      = data.google_project.project.project_id
   region          = var.region
@@ -77,5 +77,5 @@ module "app" {
     "DEBUG" = var.debug
   }
   public        = true
-  required_apis = module.apis.dependency_ids
+  enabled_apis = module.apis.enabled_apis
 }

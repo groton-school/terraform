@@ -22,7 +22,7 @@ variable "ttl" {
   default     = {}
 }
 
-variable "required_apis" {
+variable "enabled_apis" {
   type    = list(string)
   default = []
 }

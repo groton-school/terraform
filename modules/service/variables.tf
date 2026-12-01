@@ -59,7 +59,7 @@ variable "max_instance_count" {
   default = null
 }
 
-variable "required_apis" {
+variable "enabled_apis" {
   type    = list(string)
   default = []
 }

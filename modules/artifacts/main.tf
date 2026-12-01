@@ -39,7 +39,7 @@ resource "google_artifact_registry_repository" "repo" {
     }
   }
 
-  depends_on = [var.required_apis]
+  depends_on = [var.enabled_apis]
 }
 
 resource "terraform_data" "build_image" {

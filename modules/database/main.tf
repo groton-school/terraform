@@ -4,7 +4,7 @@ resource "google_firestore_database" "db" {
   location_id = var.region
   type        = "FIRESTORE_NATIVE"
 
-  depends_on = [var.required_apis]
+  depends_on = [var.enabled_apis]
 }
 
 resource "google_project_iam_member" "app_firestore" {

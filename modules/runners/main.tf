@@ -5,7 +5,7 @@ resource "google_service_account" "runners" {
   account_id   = "${each.key}-runner"
   display_name = "Cloud Run runner for ${each.key}"
 
-  depends_on = [var.required_apis]
+  depends_on = [var.enabled_apis]
 }
 
 resource "google_project_iam_member" "log_writer" {

@@ -7,7 +7,7 @@ variable "services" {
   type        = list(string)
 }
 
-variable "required_apis" {
+variable "enabled_apis" {
   type    = list(string)
   default = []
 }

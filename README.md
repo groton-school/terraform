@@ -2,10 +2,19 @@
 
 Common Terraform modules and scripts
 
+## Requires
+
+The macOS-flavored set of requirements (your mileage may vary):
+
+```sh
+brew install terraform
+brew install gcloud-cli
+```
+
 ## Install
 
 ```sh
-pnpm install -D @groton/terraform@groton-school/terraform#main
+pnpm install -D @groton/terraform
 pnpm setup-terraform
 ```
 
@@ -14,9 +23,19 @@ pnpm setup-terraform
 This repo provides a number of re-usable Terraform modules in the [`modules`](./modules/) directory. By convention, these can be added to a Terraform declaration by URL:
 
 ```hcl
-module "project" {
-    source = "git::ssh://git@github.com/groton-school/terraform.git//modules/project?ref=v1.1.0"
-    project_id = var.project_id
+module "apis" {
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.1"
+  project_id = var.project_id
+  required_apis = [
+    module.database.required_apis,
+  ]
+}
+
+module "database" {
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/database?ref=v2.0.1"
+  project_id = var.project_id
+  database_id = var.database_id
+  required_apis = module.apis.dependency_ids
 }
 ```
 
@@ -31,10 +50,10 @@ In addition there are some convenience scripts that the `setup-terraform` script
 
 ## Templates
 
-###### `default`
+### `default`
 
 A basic Google Cloud Run service with a runner service account, deployed from the local monorepo in a project in `/app`.
 
-###### `veracross-delegate`
+### `veracross-delegate`
 
 A [Next.js](https://nextjs.org/) app in `/app` with Veracross SSO using [Auth.js](https://authjs.dev/) and a delegated Veracross service account user whose credentials and refresh token are stored in Google Cloud Secret Manager and managed by a service in `/services/tokens` using [@delegated-token/veracross](https://www.npmjs.com/package/@delegated-token/veracross)

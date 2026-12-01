@@ -6,7 +6,7 @@ resource "google_secret_manager_secret" "secrets_read_only" {
     auto {}
   }
 
-  depends_on = [var.required_apis]
+  depends_on = [var.enabled_apis]
 }
 
 resource "google_secret_manager_secret" "secrets_read_write" {
@@ -18,7 +18,7 @@ resource "google_secret_manager_secret" "secrets_read_write" {
     auto {}
   }
 
-  depends_on = [var.required_apis]
+  depends_on = [var.enabled_apis]
 }
 
 resource "google_secret_manager_secret_version" "init" {
@@ -119,7 +119,7 @@ resource "google_cloud_run_v2_service" "service" {
   }
 
   depends_on = [
-    var.required_apis,
+    var.enabled_apis,
     google_secret_manager_secret_version.init,
     google_secret_manager_secret_iam_member.secret_read_access
   ]
