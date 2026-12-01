@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.1](https://github.com/groton-school/terraform/compare/v2.0.0...v2.0.1) (2026-12-01)
+
+### Bug Fixes
+
+* rename apis module output more clearly ([4545ca1](https://github.com/groton-school/terraform/commit/4545ca1042704097ebd1ecdfe59d9963ee715ad7))
 ## [2.0.0](https://github.com/groton-school/terraform/compare/v1.1.0...v2.0.0) (2026-12-01)
 
 ### ⚠ BREAKING CHANGES
