@@ -1,3 +1,5 @@
+allowBuilds:
+  nx: set this to true or false
 minimumReleaseAgeExclude:
   - '@battis/commit@0.0.12'
 publicHoistPattern:
