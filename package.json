@@ -4,8 +4,8 @@
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@battis/commit": "^0.0.11",
-    "@battis/eslint": "^3.0.8",
+    "@battis/commit": "^0.0.12",
+    "@battis/eslint": "^3.0.9",
     "@battis/prettier": "^2.0.11",
     "@battis/workspace": "^0.0.12"
   },

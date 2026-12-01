@@ -1,3 +1,5 @@
+minimumReleaseAgeExclude:
+  - '@battis/commit@0.0.12'
 publicHoistPattern:
   - '@commitlint/*'
   - commit-and-tag-version
