@@ -1,4 +1,3 @@
-
 locals {
   source_hashes = {
     for name, source_dir in var.services : name => sha256(join("", [
@@ -39,6 +38,8 @@ resource "google_artifact_registry_repository" "repo" {
       older_than = "86400s"
     }
   }
+
+  depends_on = [var.required_apis]
 }
 
 resource "terraform_data" "build_image" {

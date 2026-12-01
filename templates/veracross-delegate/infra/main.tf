@@ -20,33 +20,45 @@ locals {
   source_path = "${path.root}/../${var.source_path}"
 }
 
-
-module "project" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/project?ref=v1.1.0"
-
+data "google_project" "project" {
   project_id = var.project_id
 }
 
-module "artifacts" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v1.1.0"
+module "apis" {
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.0"
 
-  project_id  = module.project.project_id
-  region      = module.database.region
-  source_path = local.source_path
-  services    = local.services
+  project_id = var.project_id
+  required_apis = [
+    module.artifacts.required_apis,
+    module.runners.required_apis,
+    module.database.required_apis,
+    module.tokens.required_apis,
+    module.app.required_apis
+  ]
+}
+
+module "artifacts" {
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.0.0"
+
+  project_id    = data.google_project.project.project_id
+  region        = module.database.region
+  source_path   = local.source_path
+  services      = local.services
+  required_apis = module.apis.dependency_ids
 }
 
 module "runners" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v1.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.0.0"
 
-  project_id = module.project.project_id
-  services   = keys(local.services)
+  project_id    = data.google_project.project.project_id
+  services      = keys(local.services)
+  required_apis = module.apis.dependency_ids
 }
 
 module "database" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/database?ref=v1.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/database?ref=v2.0.0"
 
-  project_id  = module.project.project_id
+  project_id  = data.google_project.project.project_id
   region      = var.region
   database_id = var.database_id
   accessors = {
@@ -57,25 +69,26 @@ module "database" {
     "accessTokens" = "expiresAt"
     "idTokens"     = "exp"
   }
+  required_apis = module.apis.dependency_ids
 }
 
 locals {
   service_uris = {
     app = coalesce(
       var.app_url,
-      "https://${local.services.app}-${module.project.number}.${module.database.region}.run.app"
+      "https://${local.services.app}-${data.google_project.project.number}.${module.database.region}.run.app"
     )
     tokens = coalesce(
       var.tokens_url,
-      "https://${local.services.tokens}-${module.project.number}.${module.database.region}.run.app"
+      "https://${local.services.tokens}-${data.google_project.project.number}.${module.database.region}.run.app"
     )
   }
 }
 
 module "tokens" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v1.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.0"
 
-  project_id      = module.project.project_id
+  project_id      = data.google_project.project.project_id
   region          = module.database.region
   name            = "tokens"
   image           = module.artifacts.uris.tokens
@@ -94,7 +107,7 @@ module "tokens" {
     "VC_SVC_TOKEN" = "Will be replaced when app is authorized"
   }
   env_vars = {
-    "GOOGLE_CLOUD_PROJECT" = module.project.project_id
+    "GOOGLE_CLOUD_PROJECT" = data.google_project.project.project_id
     "PUBLIC_URL"           = local.service_uris.tokens
     "DEBUG"                = var.debug
   }
@@ -102,12 +115,13 @@ module "tokens" {
   max_instance_count = 1
   invokers           = { app = module.runners.emails.app }
   public             = false
+  required_apis      = module.apis.dependency_ids
 }
 
 module "app" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v1.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.0"
 
-  project_id         = module.project.project_id
+  project_id         = data.google_project.project.project_id
   region             = module.database.region
   name               = local.services.app
   image              = module.artifacts.uris.app
@@ -128,5 +142,6 @@ module "app" {
     "AUTH_VERACROSS_ROUTE" = "groton"
     "DEBUG"                = var.debug
   }
-  public = true
+  public        = true
+  required_apis = module.apis.dependency_ids
 }

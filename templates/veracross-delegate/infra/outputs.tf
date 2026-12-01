@@ -9,7 +9,7 @@ output "service_uris" {
 
 output "secret_configuration" {
   description = "Google Cloud Console URL to configure secret values"
-  value       = "https://console.cloud.google.com/security/secret-manager/secrets?project=${module.project.project_id}"
+  value       = "https://console.cloud.google.com/security/secret-manager/secrets?project=${data.google_project.project.project_id}"
 }
 
 

@@ -58,3 +58,8 @@ variable "max_instance_count" {
   type    = number
   default = null
 }
+
+variable "required_apis" {
+  type    = list(string)
+  default = []
+}

@@ -21,3 +21,8 @@ variable "ttl" {
   type        = map(string)
   default     = {}
 }
+
+variable "required_apis" {
+  type    = list(string)
+  default = []
+}

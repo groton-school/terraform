@@ -3,6 +3,8 @@ resource "google_firestore_database" "db" {
   name        = var.database_id
   location_id = var.region
   type        = "FIRESTORE_NATIVE"
+
+  depends_on = [var.required_apis]
 }
 
 resource "google_project_iam_member" "app_firestore" {
@@ -34,5 +36,6 @@ resource "google_firestore_field" "ttl" {
     ignore_changes = [index_config]
   }
 
+  # may require a second run if too many TTL fields at once
   skip_wait = true
 }

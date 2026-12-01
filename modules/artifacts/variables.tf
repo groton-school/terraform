@@ -26,3 +26,9 @@ variable "retain_versions" {
   type        = number
   default     = 5
 }
+
+variable "required_apis" {
+  type    = list(string)
+  default = []
+}
+

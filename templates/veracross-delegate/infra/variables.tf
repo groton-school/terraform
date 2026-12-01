@@ -13,8 +13,9 @@ variable "region" {
 }
 
 variable "database_id" {
+  # does not default to "(default)" to avoid unnecessary appengine depenency
   type    = string
-  default = "(default)"
+  default = "app-db"
 }
 
 variable "school_route" {

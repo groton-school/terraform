@@ -1,3 +1,10 @@
+output "required_apis" {
+  value = [
+    "artifactregistry.googleapis.com",
+    "cloudbuild.googleapis.com",
+  ]
+}
+
 output "uris" {
   description = "Map of service names to artifact image URIs"
   value       = local.image_uris

@@ -13,54 +13,69 @@ provider "google" {
 }
 
 locals {
-  services = {
-    app = "app"
-  }
-  source_path = "${path.root}/../${var.source_path}"
+  source_path = "${path.root}/../"
 }
 
 
-module "project" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/project?ref=v1.1.0"
-
+data "google_project" "project" {
   project_id = var.project_id
 }
 
-module "artifacts" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v1.1.0"
+module "apis" {
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.0"
 
-  project_id  = module.project.project_id
-  region      = module.database.region
-  source_path = local.source_path
-  services    = local.services
+  project_id = var.project_id
+  required_apis = [
+    module.artifacts.required_apis,
+    module.runners.required_apis,
+    module.app.required_apis
+  ]
+}
+
+module "artifacts" {
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.0.0"
+
+  project_id    = data.google_project.project.project_id
+  region        = var.region
+  source_path   = local.source_path
+  services      = { app = "." }
+  required_apis = module.apis.dependency_ids
+}
+
+locals {
+  service_names = {
+    app = "app"
+  }
 }
 
 module "runners" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v1.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.0.0"
 
-  project_id = module.project.project_id
-  services   = keys(local.services)
+  project_id    = data.google_project.project.project_id
+  services      = [local.service_names.app]
+  required_apis = module.apis.dependency_ids
 }
 
 locals {
   service_uris = {
     app = coalesce(
       var.app_url,
-      "https://${local.services.app}-${module.project.number}.${module.database.region}.run.app"
+      "https://${local.service_names.app}-${data.google_project.project.number}.${var.region}.run.app"
     )
   }
 }
 
 module "app" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v1.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.0"
 
-  project_id      = module.project.project_id
-  region          = module.database.region
-  name            = local.services.app
+  project_id      = data.google_project.project.project_id
+  region          = var.region
+  name            = local.app
   image           = module.artifacts.uris.app
   service_account = module.runners.emails.app
   env_vars = {
     "DEBUG" = var.debug
   }
-  public = true
+  public        = true
+  required_apis = module.apis.dependency_ids
 }
