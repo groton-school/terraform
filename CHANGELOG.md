@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.2](https://github.com/groton-school/terraform/compare/v2.0.1...v2.0.2) (2026-12-03)
+
+### Bug Fixes
+
+* test application-default credentials\n\nClose [#3](https://github.com/groton-school/terraform/issues/3) ([9ebbea4](https://github.com/groton-school/terraform/commit/9ebbea4890e879df5f4bdc45cf0685037766d2be))
 ## [2.0.1](https://github.com/groton-school/terraform/compare/v2.0.0...v2.0.1) (2026-12-01)
 
 ### Bug Fixes
