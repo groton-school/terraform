@@ -2,3 +2,5 @@
 
 gcloud auth print-access-token >/dev/null 2>&1 || \
     gcloud auth login
+gcloud auth application-default print-access-token >/dev/null 2>&1 || \
+    gcloud auth application-default login
