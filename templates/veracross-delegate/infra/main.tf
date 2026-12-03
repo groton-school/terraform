@@ -25,7 +25,7 @@ data "google_project" "project" {
 }
 
 module "apis" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.1"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.0.2"
 
   project_id = var.project_id
   required_apis = [
@@ -38,25 +38,25 @@ module "apis" {
 }
 
 module "artifacts" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.0.1"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.0.2"
 
-  project_id    = data.google_project.project.project_id
-  region        = module.database.region
-  source_path   = local.source_path
-  services      = local.services
+  project_id   = data.google_project.project.project_id
+  region       = module.database.region
+  source_path  = local.source_path
+  services     = local.services
   enabled_apis = module.apis.enabled_apis
 }
 
 module "runners" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.0.1"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.0.2"
 
-  project_id    = data.google_project.project.project_id
-  services      = keys(local.services)
+  project_id   = data.google_project.project.project_id
+  services     = keys(local.services)
   enabled_apis = module.apis.enabled_apis
 }
 
 module "database" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/database?ref=v2.0.1"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/database?ref=v2.0.2"
 
   project_id  = data.google_project.project.project_id
   region      = var.region
@@ -86,7 +86,7 @@ locals {
 }
 
 module "tokens" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.1"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.2"
 
   project_id      = data.google_project.project.project_id
   region          = module.database.region
@@ -115,11 +115,11 @@ module "tokens" {
   max_instance_count = 1
   invokers           = { app = module.runners.emails.app }
   public             = false
-  enabled_apis      = module.apis.enabled_apis
+  enabled_apis       = module.apis.enabled_apis
 }
 
 module "app" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.1"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.0.2"
 
   project_id         = data.google_project.project.project_id
   region             = module.database.region
@@ -142,6 +142,6 @@ module "app" {
     "AUTH_VERACROSS_ROUTE" = "groton"
     "DEBUG"                = var.debug
   }
-  public        = true
+  public       = true
   enabled_apis = module.apis.enabled_apis
 }
