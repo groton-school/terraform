@@ -61,7 +61,7 @@ resource "google_secret_manager_secret_iam_member" "secret_write_access" {
 }
 
 
-resource "google_cloud_run_v2_service" "service" {
+resource "google_cloud_run_v2_service" "this" {
   name                = var.name
   location            = var.region
   deletion_protection = false
@@ -129,8 +129,8 @@ resource "google_cloud_run_v2_service_iam_member" "public" {
   count = var.public ? 1 : 0
 
   project  = var.project_id
-  location = google_cloud_run_v2_service.service.location
-  name     = google_cloud_run_v2_service.service.name
+  location = google_cloud_run_v2_service.this.location
+  name     = google_cloud_run_v2_service.this.name
   role     = "roles/run.invoker"
   member   = "allUsers"
 }
@@ -139,8 +139,37 @@ resource "google_cloud_run_v2_service_iam_member" "invokers" {
   for_each = var.invokers
 
   project  = var.project_id
-  location = google_cloud_run_v2_service.service.location
-  name     = google_cloud_run_v2_service.service.name
+  location = google_cloud_run_v2_service.this.location
+  name     = google_cloud_run_v2_service.this.name
   role     = "roles/run.invoker"
   member   = "serviceAccount:${each.value}"
+}
+
+locals {
+  has_domain = var.domain_name != null && var.domain_name != ""
+}
+
+resource "google_dns_managed_zone" "this" {
+  count = local.has_domain ? 1 : 0
+
+  project     = var.project_id
+  name        = "${replace(var.domain_name, ".", "-")}-zone"
+  dns_name    = "${var.domain_name}." # Trailing dot required
+  description = "Managed zone for ${var.domain_name}"
+}
+
+resource "google_cloud_run_domain_mapping" "this" {
+  count = local.has_domain ? 1 : 0
+
+  project  = var.project_id
+  location = var.region
+  name     = var.domain_name
+
+  metadata {
+    namespace = var.project_id
+  }
+
+  spec {
+    route_name = google_cloud_run_v2_service.this.name
+  }
 }

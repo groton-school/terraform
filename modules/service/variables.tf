@@ -63,3 +63,9 @@ variable "enabled_apis" {
   type    = list(string)
   default = []
 }
+
+variable "domain_name" {
+  description = "Optional custom subdomain (e.g., app.yourdomain.com). Leave null to skip custom domain and DNS setup."
+  type        = string
+  default     = null
+}
