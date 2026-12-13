@@ -12,6 +12,13 @@ provider "google" {
   region  = var.region
 }
 
+terraform {
+  backend "gcs" {
+    bucket = "groton-terraform"
+    prefix = null
+  }
+}
+
 locals {
   services = {
     app    = "app"

@@ -12,10 +12,16 @@ provider "google" {
   region  = var.region
 }
 
+terraform {
+  backend "gcs" {
+    bucket = "groton-terraform"
+    prefix = null
+  }
+}
+
 locals {
   source_path = "${path.root}/../"
 }
-
 
 data "google_project" "project" {
   project_id = var.project_id
