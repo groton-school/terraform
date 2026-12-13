@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.0](https://github.com/groton-school/terraform/compare/v2.0.2...v2.1.0) (2026-12-13)
+
+### Features
+
+* add Google Cloud Storage backend ([020718f](https://github.com/groton-school/terraform/commit/020718f315d758508d587d69b13f88ccf2218b01))
+* custom subdomain mapping for cloud run service ([30ae84f](https://github.com/groton-school/terraform/commit/30ae84f9ffe5c334e70fd03db6c8b2a34571d09d))
 ## [2.0.2](https://github.com/groton-school/terraform/compare/v2.0.1...v2.0.2) (2026-12-03)
 
 ### Bug Fixes
