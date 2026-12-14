@@ -28,7 +28,7 @@ data "google_project" "project" {
 }
 
 module "apis" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/apis?ref=v2.1.1"
 
   project_id = var.project_id
   required_apis = [
@@ -39,7 +39,7 @@ module "apis" {
 }
 
 module "artifacts" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/artifacts?ref=v2.1.1"
 
   project_id   = data.google_project.project.project_id
   region       = var.region
@@ -55,7 +55,7 @@ locals {
 }
 
 module "runners" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/runners?ref=v2.1.1"
 
   project_id   = data.google_project.project.project_id
   services     = [local.service_names.app]
@@ -72,7 +72,7 @@ locals {
 }
 
 module "app" {
-  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.1.0"
+  source = "git::ssh://git@github.com/groton-school/terraform.git//modules/service?ref=v2.1.1"
 
   project_id      = data.google_project.project.project_id
   region          = var.region
