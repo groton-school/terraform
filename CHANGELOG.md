@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.1](https://github.com/groton-school/terraform/compare/v2.1.0...v2.1.1) (2026-12-14)
+
+### Bug Fixes
+
+* add super-easy-to-miss missing commas in VC_SVC_CREDENTIALS boilerplate ([93eb823](https://github.com/groton-school/terraform/commit/93eb823fa9ea003e586d225b27a17f8dcf2a8b1b))
 ## [2.1.0](https://github.com/groton-school/terraform/compare/v2.0.2...v2.1.0) (2026-12-13)
 
 ### Features
