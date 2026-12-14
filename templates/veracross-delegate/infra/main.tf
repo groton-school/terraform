@@ -104,8 +104,8 @@ module "tokens" {
     "VC_SVC_CREDENTIALS" = <<-EOT
       {
         "school_route": "groton",
-        "client_id": ""
-        "client_secret": ""
+        "client_id": "",
+        "client_secret": "",
         "redirect_uri": "${local.service_uris.app}/api/auth/delegate/redirect"
       }
     EOT
