@@ -138,6 +138,8 @@ module "app" {
     "AUTH_SECRET"           = "pnpx auth secret"
     "AUTH_VERACROSS_ID"     = "From Veracross OAuth App"
     "AUTH_VERACROSS_SECRET" = "From Veracross OAuth App"
+    "AUTH_ENCRYPT_PASSWORD" = "Generate secure random password"
+    "AUTH_ENCRYPT_SALT"     = "Generate secure random salt"
   }
   env_vars = {
     "DATABASE_ID"          = module.database.database_id
